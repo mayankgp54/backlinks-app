@@ -44,12 +44,26 @@ function copySessionCookies(from: NextResponse, to: NextResponse) {
 }
 
 export async function updateSession(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
+  const supabaseResponse = NextResponse.next({ request });
   const env = getPublicSupabaseEnv();
 
   if (!env) {
     return supabaseResponse;
   }
+
+  try {
+    return await updateSessionWithEnv(request, env, supabaseResponse);
+  } catch {
+    return supabaseResponse;
+  }
+}
+
+async function updateSessionWithEnv(
+  request: NextRequest,
+  env: { url: string; key: string },
+  initialResponse: NextResponse,
+) {
+  let supabaseResponse = initialResponse;
 
   const supabase = createServerClient(env.url, env.key, {
     cookies: {

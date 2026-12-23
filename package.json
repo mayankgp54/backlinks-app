@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/start.mjs",
     "lint": "eslint",
     "test": "tsx --test src/lib/security/ip.test.ts src/lib/security/redirect.test.ts src/lib/links/inspect.test.ts src/lib/websites/domain.test.ts src/lib/format.test.ts src/features/marketplace/params.test.ts src/features/chat/params.test.ts src/features/matching/score.test.ts src/features/trust/score.test.ts",
     "test:e2e": "playwright test",

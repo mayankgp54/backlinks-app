@@ -7,14 +7,13 @@ export async function register() {
     return;
   }
 
-  try {
-    const { ensureStaticAdmin } = await import("@/lib/auth/ensure-static-admin");
-    await ensureStaticAdmin();
-  } catch (error) {
-    console.error(
-      error instanceof Error
-        ? error.message
-        : "The static admin account could not be created.",
-    );
-  }
+  void import("@/lib/auth/ensure-static-admin")
+    .then(({ ensureStaticAdmin }) => ensureStaticAdmin())
+    .catch((error) => {
+      console.error(
+        error instanceof Error
+          ? error.message
+          : "The static admin account could not be created.",
+      );
+    });
 }

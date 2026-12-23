@@ -6,7 +6,7 @@ import {
 } from "@/config/static-admin";
 import { STATIC_ADMIN_PASSWORD } from "@/config/static-admin-secret";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getPublicSupabaseEnv } from "@/lib/supabase/env";
+import { getPublicSupabaseEnv, getServiceRoleKey } from "@/lib/supabase/env";
 
 type EnsureOptions = {
   resetPassword?: boolean;
@@ -47,7 +47,7 @@ async function findUserIdByEmail(
 }
 
 async function runEnsureStaticAdmin(options: EnsureOptions) {
-  if (!getPublicSupabaseEnv() || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!getPublicSupabaseEnv() || !getServiceRoleKey()) {
     return;
   }
 

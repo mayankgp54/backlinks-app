@@ -57,7 +57,7 @@ Use these values:
 | Package manager | npm |
 | Build script | `build` |
 | Output directory | `.next` |
-| Start command | Hostinger starts Next.js for you |
+| Start command | `npm run start` |
 
 Hostinger applies Next.js standalone output. Keep `next.config.ts` as a config object.
 
@@ -81,6 +81,8 @@ VAPID_SUBJECT=mailto:noreply@zintool.com
 ```
 
 If the live site uses `www.zintool.com`, set `NEXT_PUBLIC_APP_URL` to that exact URL.
+
+Do not wrap Hostinger values in quotes. Use `https://zintool.com`, not `"https://zintool.com"`.
 
 Never put `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, or `VAPID_PRIVATE_KEY` in browser code.
 
@@ -114,6 +116,8 @@ Without Resend, in-app notifications still work. Request, accept, reject, and ch
 4. Confirm SSL is active. Hostinger installs it after DNS connects.
 
 If you change environment variables later, save them and redeploy.
+
+If the site shows **Internal Server Error**, open the website dashboard **Runtime logs**. The Node app is not answering yet. Confirm the start command is `npm run start`, then redeploy.
 
 ## 9. Sign in as the static admin
 

@@ -1,7 +1,19 @@
 import type { NextConfig } from "next";
 
+function readEnv(value: string | undefined) {
+  if (!value) return undefined;
+  let next = value.trim();
+  if (
+    (next.startsWith('"') && next.endsWith('"')) ||
+    (next.startsWith("'") && next.endsWith("'"))
+  ) {
+    next = next.slice(1, -1).trim();
+  }
+  return next || undefined;
+}
+
 function supabaseConnectSources() {
-  const raw = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const raw = readEnv(process.env.NEXT_PUBLIC_SUPABASE_URL);
   if (!raw) {
     return "https://*.supabase.co wss://*.supabase.co";
   }
