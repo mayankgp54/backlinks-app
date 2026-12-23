@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "3mb",
     },
+    // Hostinger blocks Turbopack child-process loopback sockets during CSS builds.
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
   turbopack: {
     rules: {

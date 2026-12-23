@@ -61,6 +61,8 @@ Use these values:
 
 Hostinger applies Next.js standalone output. Keep `next.config.ts` as a config object.
 
+If the build fails with `connect ECONNREFUSED` while compiling `globals.css`, keep `experimental.turbopackPluginRuntimeStrategy` set to `"workerThreads"` in `next.config.ts`, then redeploy.
+
 ## 5. Environment variables
 
 Add these in Hostinger before the first deploy. `NEXT_PUBLIC_*` values are needed at build time.
